@@ -1,0 +1,129 @@
+#include "types.h"
+#include "x86.h"
+#include "defs.h"
+#include "date.h"
+#include "param.h"
+#include "memlayout.h"
+#include "mmu.h"
+#include "proc.h"
+
+ unsigned int global_module =454;
+int
+sys_fork(void)
+{
+  return fork();
+}
+
+int
+sys_exit(void)
+{
+  exit();
+  return 0;  // not reached
+}
+
+int
+sys_wait(void)
+{
+  return wait();
+}
+
+int
+sys_kill(void)
+{
+  int pid;
+
+  if(argint(0, &pid) < 0)
+    return -1;
+  return kill(pid);
+}
+
+int
+sys_getpid(void)
+{
+  return myproc()->pid;
+}
+
+int
+sys_sbrk(void)
+{
+  int addr;
+  int n;
+
+  if(argint(0, &n) < 0)
+    return -1;
+  addr = myproc()->sz;
+  if(growproc(n) < 0)
+    return -1;
+  return addr;
+}
+
+int
+sys_sleep(void)
+{
+  int n;
+  uint ticks0;
+
+  if(argint(0, &n) < 0)
+    return -1;
+  acquire(&tickslock);
+  ticks0 = ticks;
+  while(ticks - ticks0 < n){
+    if(myproc()->killed){
+      release(&tickslock);
+      return -1;
+    }
+    sleep(&ticks, &tickslock);
+  }
+  release(&tickslock);
+  return 0;
+}
+
+// return how many clock tick interrupts have occurred
+// since start.
+int
+sys_uptime(void)
+{
+  uint xticks;
+
+  acquire(&tickslock);
+  xticks = ticks;
+  release(&tickslock);
+  return xticks;
+}
+
+extern  unsigned int  rand2 ( int a , int b,int c ,int moduls);
+int 
+sys_rand2 (void)
+{
+    unsigned int  a ,b,c,moduls;
+  a=87541;
+  b=45458;
+  c=99;
+  moduls = global_module;
+  return rand2(a,b,c,moduls);
+
+}
+
+ unsigned int  rand2( int a , int b, int c, int moduls){
+ 
+  global_module= ((a*moduls)+b)%c;
+  return (a*moduls+b)%c;
+}
+int 
+sys_setticket(void){
+  struct proc * p = mycpu()->proc;
+  unsigned int a = 87541;
+  unsigned int b = 45458;
+  unsigned int c = 99;
+  
+
+  
+  if(p->setted==0){
+    p->ticket = rand2(a, b, c, global_module);
+  }
+  p->setted = 1;
+
+
+  return 0;
+}
+
