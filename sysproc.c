@@ -111,19 +111,33 @@ sys_rand2 (void)
 }
 int 
 sys_setticket(void){
-  struct proc * p = mycpu()->proc;
-  unsigned int a = 87541;
-  unsigned int b = 45458;
-  unsigned int c = 99;
-  
-
-  
-  if(p->setted==0){
-    p->ticket = rand2(a, b, c, global_module);
-  }
+  int n;
+  if(argint(0, &n) < 0)
+    return -1;
+    
+  struct proc *p = myproc();
+  if(p == 0)
+    return -1;
+    
+  p->ticket = n;
   p->setted = 1;
-
-
   return 0;
 }
-
+int 
+sys_getpininfo(void){
+  char *addr;
+  struct pstate ps;
+  
+  if(argptr(0, &addr, sizeof(struct pstate)) < 0)
+    return -1;
+    
+  memset(&ps, 0, sizeof(struct pstate));
+  
+  if(getpininfo(&ps) < 0)
+    return -1;
+    
+  if(copyout(myproc()->pgdir, (uint)addr, &ps, sizeof(ps)) < 0)
+    return -1;
+    
+  return 0;
+}

@@ -1,3 +1,4 @@
+#include "pstate.h"
 struct buf;
 struct context;
 struct file;
@@ -191,5 +192,8 @@ void            clearpteu(pde_t *pgdir, char *uva);
 
 // sysproc.c
 int             sys_setticket(void);
-int              sys_rand2(void);
+int             sys_rand2(void);
+
+// proc.c
+int             getpininfo(struct pstate* p);
 

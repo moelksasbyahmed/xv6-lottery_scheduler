@@ -187,7 +187,9 @@ UPROGS=\
     _wc\
     _rand\
 	_sys\
-		_zombie\
+	_getpininfo\
+    _tickettest\
+	_zombie\
         
 
 fs.img: mkfs README $(UPROGS)

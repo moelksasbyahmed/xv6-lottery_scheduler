@@ -105,6 +105,7 @@ extern int sys_write(void);
 extern int sys_uptime(void);
 extern int sys_rand2 (void);
 extern int sys_setticket(void);
+extern int sys_getpininfo(void);
 static  int (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
 [SYS_exit]    sys_exit,
@@ -129,6 +130,7 @@ static  int (*syscalls[])(void) = {
 [SYS_close]   sys_close,
 [SYS_rand2]   sys_rand2,
 [SYS_setticket] sys_setticket,
+[SYS_getpininfo] sys_getpininfo,
 };
 
 void

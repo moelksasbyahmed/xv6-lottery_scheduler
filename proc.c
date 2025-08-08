@@ -6,6 +6,7 @@
 #include "x86.h"
 #include "proc.h"
 #include "spinlock.h"
+
 static unsigned int global_module = 0;
 int krand(){
    unsigned int a = 87541;
@@ -381,6 +382,7 @@ scheduler(void)
 
     // Switch to chosen process
     p = chosen;
+    p->ticks++;
     c->proc = p;
     switchuvm(p);
     p->state = RUNNING;
@@ -590,6 +592,32 @@ int assign_tickets(void){
     }
   }
   
+  release(&ptable.lock);
+  return 0;
+}
+int getpininfo(struct pstate *pinfo){
+  if(pinfo == 0)
+    return -1;
+
+  struct proc *p;
+  int i;
+
+  acquire(&ptable.lock);
+
+  // Clear all entries first
+  memset(pinfo, 0, sizeof(struct pstate));
+
+  // Scan process table and fill in information
+  for(i = 0; i < NPROC; i++){
+    p = &ptable.proc[i];
+    if(p->state != UNUSED){
+      pinfo->inuse[i] = 1;
+      pinfo->tickets[i] = p->ticket;
+      pinfo->pid[i] = p->pid;
+      pinfo->ticks[i] = p->ticks;
+    }
+  }
+
   release(&ptable.lock);
   return 0;
 }

@@ -22,3 +22,4 @@
 #define SYS_close  21
 #define SYS_rand2   22
 #define SYS_setticket 23 
+#define SYS_getpininfo 24

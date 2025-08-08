@@ -1,3 +1,5 @@
+#include "pstate.h"
+
 struct stat;
 struct rtcdate;
 
@@ -24,6 +26,8 @@ char* sbrk(int);
 int sleep(int);
 int uptime(void);
 int rand2(void);
+int getpininfo(struct pstate* p);
+int setticket(int n);
 // ulib.c
 int stat(const char*, struct stat*);
 char* strcpy(char*, const char*);

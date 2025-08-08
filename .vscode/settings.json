@@ -5,6 +5,9 @@
         "mmu.h": "c",
         "x86.h": "c",
         "spinlock.h": "c",
-        "proc.h": "c"
-    }
+        "proc.h": "c",
+        "pstate.h": "c",
+        "user.h": "c"
+    },
+    "remote.autoForwardPortsFallback": 0
 }
